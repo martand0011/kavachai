@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>KavachAI — Family Scam Shield</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #edf2ee;
+        --surface: #ffffff;
+        --surface-2: #f4f8f5;
+        --ink: #0f211a;
+        --muted: #55685e;
+        --line: #d5e0d8;
+        --brand: #0b6b43;
+        --brand-deep: #084c30;
+        --brand-soft: #e2f1e8;
+        --red: #c22418;
+        --red-bg: #fdecea;
+        --red-line: #f3c1bb;
+        --amber: #9a5b00;
+        --amber-bg: #fdf2dc;
+        --amber-line: #ecd29a;
+        --green: #0b6b43;
+        --green-bg: #e2f1e8;
+        --green-line: #a9d3ba;
+        --console: #0c1d15;
+        --console-2: #122619;
+        --console-ink: #d9ecdf;
+        --console-dim: #8fb59c;
+        --shadow: 0 10px 30px rgba(10, 40, 26, 0.08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #08110c;
+          --surface: #101c14;
+          --surface-2: #0c1710;
+          --ink: #e7f2ea;
+          --muted: #9db3a5;
+          --line: #22382a;
+          --brand: #35c37d;
+          --brand-deep: #35c37d;
+          --brand-soft: #143325;
+          --red: #ff8a7a;
+          --red-bg: #331512;
+          --red-line: #5f2a24;
+          --amber: #f2b544;
+          --amber-bg: #33270c;
+          --amber-line: #5f4a1c;
+          --green: #4ade8f;
+          --green-bg: #123324;
+          --green-line: #265c3e;
+          --console: #0a1810;
+          --console-2: #0f2317;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Header ---------- */
+      .topbar {
+        display: flex; align-items: center; gap: 12px;
+        padding: 20px 0 4px;
+      }
+      .shield {
+        width: 46px; height: 46px; flex: none;
+        display: grid; place-items: center;
+        background: var(--brand-deep); border-radius: 13px;
+      }
+      @media (prefers-color-scheme: dark) { .shield { background: #143325; } }
+      .brand-name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+      .brand-sub { font-size: 0.82rem; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+      .hero { padding: 18px 0 6px; }
+      .hero h1 {
+        font-size: clamp(1.7rem, 5.4vw, 2.5rem);
+        line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 10px; font-weight: 800;
+      }
+      .hero h1 .accent { color: var(--brand); }
+      .hero p { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 56ch; }
+      .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 7px 13px; font-size: 0.83rem; font-weight: 600;
+      }
+      .stat b { color: var(--red); font-weight: 800; }
+      .stat .ok { color: var(--brand); }
+
+      /* ---------- Cards & sections ---------- */
+      section.card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 20px; margin-top: 22px;
+      }
+      .card h2 { font-size: 1.18rem; margin: 0 0 4px; letter-spacing: -0.01em; font-weight: 800; }
+      .card .lede { color: var(--muted); margin: 0 0 14px; font-size: 0.94rem; }
+      label.field-label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+      textarea, input[type="text"], input[type="password"] {
+        width: 100%; font: inherit; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 13px 14px;
+      }
+      textarea { min-height: 128px; resize: vertical; }
+      textarea:focus, input:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+      .privacy-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; display: flex; gap: 6px; align-items: flex-start; }
+      .privacy-note svg { flex: none; margin-top: 2px; }
+
+      .samples { margin-top: 16px; }
+      .samples p { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+      .sample-grid { display: grid; gap: 8px; }
+      @media (min-width: 620px) { .sample-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .sample-btn {
+        text-align: left; font: inherit; cursor: pointer;
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 12px 13px; min-height: 44px;
+      }
+      .sample-btn:hover { border-color: var(--brand); }
+      .sample-btn .s-title { font-weight: 800; font-size: 0.9rem; display: block; }
+      .sample-btn .s-desc { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 2px; }
+      .genuine-link {
+        background: none; border: none; color: var(--brand); font: inherit;
+        font-size: 0.86rem; font-weight: 700; cursor: pointer; padding: 8px 2px; text-decoration: underline;
+      }
+      .btn-primary {
+        width: 100%; margin-top: 16px; border: none; cursor: pointer;
+        background: var(--brand-deep); color: #fff;
+        font: inherit; font-weight: 800; font-size: 1.05rem;
+        border-radius: 13px; padding: 15px 18px; min-height: 54px;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+      }
+      @media (prefers-color-scheme: dark) { .btn-primary { background: #1d7a4c; } }
+      .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+      .btn-primary:active { transform: translateY(1px); }
+      .form-error { color: var(--red); font-weight: 700; font-size: 0.9rem; margin-top: 10px; display: none; }
+
+      /* ---------- Debate feed ---------- */
+      #results { display: none; }
+      #results.show { display: block; }
+      .console {
+        background: var(--console); border-radius: var(--radius);
+        padding: 18px; margin-top: 22px; color: var(--console-ink);
+        box-shadow: var(--shadow);
+      }
+      .console-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+      .console-head h2 { font-size: 1.05rem; margin: 0; font-weight: 800; color: #fff; }
+      .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff5147; animation: pulse 1.1s infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } html { scroll-behavior: auto; } }
+      .console-sub { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--console-dim); margin: 0 0 12px; }
+      .agent {
+        background: var(--console-2); border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 13px; padding: 13px 14px; margin-top: 10px;
+        opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .agent.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .agent { transition: none; } }
+      .agent-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+      .agent-ico {
+        width: 30px; height: 30px; border-radius: 9px; flex: none;
+        display: grid; place-items: center; background: rgba(255,255,255,0.08);
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 0.8rem; color: #bfe6cd;
+      }
+      .agent-name { font-weight: 800; font-size: 0.95rem; color: #fff; }
+      .stance {
+        margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 600;
+        padding: 4px 9px; border-radius: 999px; letter-spacing: 0.03em;
+      }
+      .stance.high { background: #4a130d; color: #ff9d8f; }
+      .stance.mid { background: #453207; color: #ffd479; }
+      .stance.low { background: #0f3a22; color: #7fe3a8; }
+      .agent ul { margin: 9px 0 2px; padding-left: 18px; font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--console-ink); }
+      .agent li { margin: 3px 0; }
+      .agent li q { color: #ffd479; quotes: "“" "”"; }
+      .agent .meter { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.12); margin-top: 10px; overflow: hidden; }
+      .agent .meter i { display: block; height: 100%; border-radius: 99px; }
+      .thinking { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--console-dim); padding: 10px 2px 0; display: none; }
+      .thinking.show { display: block; }
+
+      /* ---------- Verdict ---------- */
+      .verdict {
+        border-radius: var(--radius); padding: 22px 20px; margin-top: 22px;
+        border: 1.5px solid; box-shadow: var(--shadow);
+      }
+      .verdict.scam { background: var(--red-bg); border-color: var(--red-line); }
+      .verdict.suspicious, .verdict.unsure { background: var(--amber-bg); border-color: var(--amber-line); }
+      .verdict.safe { background: var(--green-bg); border-color: var(--green-line); }
+      .verdict-top { display: flex; align-items: center; gap: 14px; }
+      .v-icon { width: 54px; height: 54px; flex: none; border-radius: 50%; display: grid; place-items: center; }
+      .verdict.scam .v-icon { background: var(--red); }
+      .verdict.suspicious .v-icon, .verdict.unsure .v-icon { background: #d97706; }
+      .verdict.safe .v-icon { background: var(--brand); }
+      .v-word { font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .verdict.scam .v-word { color: var(--red); }
+      .verdict.suspicious .v-word, .verdict.unsure .v-word { color: var(--amber); }
+      .verdict.safe .v-word { color: var(--green); }
+      .v-sub { font-size: 0.92rem; font-weight: 600; margin-top: 3px; }
+      .conf { margin-top: 16px; }
+      .conf-row { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; }
+      .conf-bar { height: 9px; background: rgba(0,0,0,0.10); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+      @media (prefers-color-scheme: dark) { .conf-bar { background: rgba(255,255,255,0.14); } }
+      .conf-bar i { display: block; height: 100%; border-radius: 99px; transition: width 0.7s ease; }
+      .verdict.scam .conf-bar i { background: var(--red); }
+      .verdict.suspicious .conf-bar i, .verdict.unsure .conf-bar i { background: #d97706; }
+      .verdict.safe .conf-bar i { background: var(--brand); }
+      .v-flags { margin: 14px 0 0; padding-left: 20px; font-size: 0.94rem; }
+      .v-flags li { margin: 4px 0; }
+
+      .subcard {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; margin-top: 16px; box-shadow: var(--shadow);
+      }
+      .subcard h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 9px; }
+      .subcard p { margin: 0; font-size: 0.97rem; }
+      .lang-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: auto; }
+      .lang-toggle button {
+        border: none; background: var(--surface-2); color: var(--muted); font: inherit;
+        font-size: 0.8rem; font-weight: 800; padding: 7px 13px; cursor: pointer; min-height: 36px;
+      }
+      .lang-toggle button.on { background: var(--brand-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .lang-toggle button.on { background: #1d7a4c; } }
+      .trick-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .steps { list-style: none; counter-reset: step; margin: 6px 0 0; padding: 0; }
+      .steps li {
+        counter-increment: step; position: relative; padding: 10px 0 10px 46px;
+        border-top: 1px dashed var(--line); font-size: 0.96rem;
+      }
+      .steps li:first-child { border-top: none; }
+      .steps li::before {
+        content: counter(step); position: absolute; left: 0; top: 8px;
+        width: 32px; height: 32px; border-radius: 50%;
+        background: var(--red); color: #fff; font-weight: 800;
+        display: grid; place-items: center; font-size: 0.95rem;
+      }
+      .steps b { font-weight: 800; }
+      .helpline-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .helpline {
+        display: inline-flex; align-items: center; gap: 7px;
+        border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 14px;
+        font-weight: 800; font-size: 0.9rem; color: var(--ink); text-decoration: none; background: var(--surface-2);
+        min-height: 44px;
+      }
+      .helpline:hover { border-color: var(--brand); }
+      .share-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .btn-secondary {
+        flex: 1 1 200px; border: 1.5px solid var(--brand); color: var(--brand-deep);
+        background: var(--surface); font: inherit; font-weight: 800; font-size: 0.95rem;
+        border-radius: 12px; padding: 13px 14px; cursor: pointer; min-height: 50px;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .btn-secondary { color: var(--brand); } }
+      .btn-ghost {
+        width: 100%; margin-top: 12px; background: none; border: none; cursor: pointer;
+        color: var(--muted); font: inherit; font-weight: 700; font-size: 0.92rem; padding: 10px;
+        text-decoration: underline; min-height: 44px;
+      }
+      .toast {
+        display: none; margin-top: 12px; background: var(--brand-soft); color: var(--brand-deep);
+        border-radius: 10px; padding: 10px 13px; font-size: 0.88rem; font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { .toast { color: var(--brand); } }
+      .toast.show { display: block; }
+
+      /* ---------- Safe word ---------- */
+      .sw-grid { display: grid; gap: 14px; }
+      @media (min-width: 640px) { .sw-grid { grid-template-columns: 1fr 1fr; } }
+      .sw-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+      .sw-box h3 { margin: 0 0 4px; font-size: 0.98rem; font-weight: 800; }
+      .sw-box p { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+      .sw-box label { display: block; font-size: 0.82rem; font-weight: 700; margin: 10px 0 5px; }
+      .btn-small {
+        width: 100%; margin-top: 14px; border: none; cursor: pointer;
+        background: var(--brand-deep); color: #fff; font: inherit; font-weight: 800;
+        border-radius: 11px; padding: 12px; min-height: 48px;
+      }
+      @media (prefers-color-scheme: dark) { .btn-small { background: #1d7a4c; } }
+      .btn-small.alt { background: var(--surface); color: var(--brand-deep); border: 1.5px solid var(--brand); }
+      @media (prefers-color-scheme: dark) { .btn-small.alt { color: var(--brand); } }
+      .scenario {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.85rem;
+        background: var(--console); color: var(--console-ink);
+        border-radius: 11px; padding: 12px 13px; margin-bottom: 4px;
+      }
+      .scenario .who { color: var(--console-dim); font-size: 0.72rem; letter-spacing: 0.06em; }
+      .try-row { display: flex; gap: 8px; margin-top: 10px; }
+      .try-row button {
+        flex: 1; font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+        border: 1.5px dashed var(--line); background: var(--surface); color: var(--muted);
+        border-radius: 10px; padding: 9px 6px; min-height: 44px;
+      }
+      .sw-result { display: none; margin-top: 14px; border-radius: 11px; padding: 13px 14px; font-size: 0.92rem; font-weight: 600; border: 1.5px solid; }
+      .sw-result.show { display: block; }
+      .sw-result.pass { background: var(--green-bg); border-color: var(--green-line); color: var(--ink); }
+      .sw-result.fail { background: var(--red-bg); border-color: var(--red-line); color: var(--ink); }
+      .sw-result b.t { display: block; font-size: 1rem; margin-bottom: 2px; }
+      .sw-result.pass b.t { color: var(--green); }
+      .sw-result.fail b.t { color: var(--red); }
+      .sw-status { font-size: 0.85rem; font-weight: 700; color: var(--brand); margin-top: 10px; display: none; }
+      .sw-status.show { display: block; }
+
+      /* ---------- Pattern library ---------- */
+      .script-grid { display: grid; gap: 8px; }
+      @media (min-width: 620px) { .script-grid { grid-template-columns: 1fr 1fr; } }
+      .script-item { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: var(--surface-2); }
+      .script-item b { font-size: 0.9rem; display: block; }
+      .script-item span { font-size: 0.82rem; color: var(--muted); }
+
+      footer { margin-top: 30px; color: var(--muted); font-size: 0.82rem; }
+      footer .help-strip {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+      }
+      footer .help-strip b { color: var(--ink); }
+      footer a { color: var(--brand); font-weight: 700; }
+      footer p { margin: 14px 2px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="shield" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.3v6.1c0 4.9 3.2 8.4 7.5 10.1 4.3-1.7 7.5-5.2 7.5-10.1V5.3L12 2.5Z" fill="#fff" opacity="0.95"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="#0b6b43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">KavachAI</div>
+          <div class="brand-sub">Family Scam Shield</div>
+        </div>
+      </header>
+
+      <div class="hero">
+        <h1>Is this message a scam?<br /><span class="accent">Ask before you pay.</span></h1>
+        <p>Paste any suspicious SMS, WhatsApp forward or payment request. Five specialist agents tear it apart, a Judge delivers the verdict — and explains the trick in plain English and Hindi.</p>
+        <div class="stats">
+          <span class="stat"><b>29.44 lakh</b> cyber incidents tracked in India, 2025</span>
+          <span class="stat"><b>₹22,845 crore</b> reported lost to cyber fraud, 2024</span>
+          <span class="stat"><span class="ok">10 seconds</span> to check before money moves</span>
+        </div>
+      </div>
+
+      <main>
+        <!-- ============ CHECKER ============ -->
+        <section class="card" id="checker">
+          <h2>Check a message</h2>
+          <p class="lede">Works on SMS text, WhatsApp forwards, emails — anything you can copy and paste.</p>
+          <label class="field-label" for="msgInput">Paste the suspicious message</label>
+          <textarea id="msgInput" placeholder="e.g. Dear Customer, your account will be blocked… paste the full message here, including any link, number or UPI ID."></textarea>
+          <div class="privacy-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Instant check runs on this device. If AI mode is on, the message is also sent to the KavachAI server for the 5-agent AI debate. Never paste OTPs or passwords.</span>
+          </div>
+
+          <div class="samples">
+            <p>Try a sample scam — tap one</p>
+            <div class="sample-grid">
+              <button class="sample-btn" type="button" data-sample="kyc">
+                <span class="s-title">Bank KYC Block</span>
+                <span class="s-desc">“Your account will be BLOCKED today…”</span>
+              </button>
+              <button class="sample-btn" type="button" data-sample="arrest">
+                <span class="s-title">Digital Arrest</span>
+                <span class="s-desc">“CBI officer… you are under arrest…”</span>
+              </button>
+              <button class="sample-btn" type="button" data-sample="parcel">
+                <span class="s-title">Fake Parcel Fee</span>
+                <span class="s-desc">“Pay ₹249 UPI redelivery fee…”</span>
+              </button>
+            </div>
+            <button class="genuine-link" type="button" data-sample="genuine">…or try a genuine bank message, to see an honest all-clear</button>
+          </div>
+
+          <button class="btn-primary" id="checkBtn" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2.2"/><path d="m20 20-3.8-3.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span id="checkBtnText">Run the 5-agent check</span>
+          </button>
+          <div class="form-error" id="formError">Paste a message first — or tap one of the samples above.</div>
+        </section>
+
+        <!-- ============ RESULTS ============ -->
+        <div id="results" aria-live="polite">
+          <div class="console">
+            <div class="console-head">
+              <span class="live-dot" id="liveDot"></span>
+              <h2>Agent debate — live</h2>
+            </div>
+            <p class="console-sub" id="consoleSub">5 specialists examine the message independently. The Judge rules last.</p>
+            <div id="agentFeed"></div>
+            <div class="thinking" id="thinking">▸ agent thinking…</div>
+          </div>
+
+          <div id="verdictSlot"></div>
+          <div id="detailSlot"></div>
+        </div>
+
+        <!-- ============ SAFE WORD ============ -->
+        <section class="card" id="safeword">
+          <h2>Family Safe-Word check</h2>
+          <p class="lede">Voice-clone scams fake a family member crying “I’m in trouble, send money.” A detector can fail — a protocol can’t. Agree on a secret word only your family knows, and demand it on any emergency call.</p>
+          <div class="sw-grid">
+            <div class="sw-box">
+              <h3>1 · Set your family safe word</h3>
+              <p>Pick a word no outsider could guess — not a pet’s name from your social media.</p>
+              <label for="swWord">Safe word</label>
+              <input type="text" id="swWord" placeholder="e.g. neelkamal" autocomplete="off" />
+              <label for="swQuestion">Backup question (optional)</label>
+              <input type="text" id="swQuestion" placeholder="e.g. Which city was Dadi born in?" autocomplete="off" />
+              <button class="btn-small" id="swSave" type="button">Set safe word</button>
+              <div class="sw-status" id="swStatus">Safe word set. Now test a caller →</div>
+            </div>
+            <div class="sw-box">
+              <h3>2 · Test a suspicious call</h3>
+              <p>You get this call. Before sending anything, you ask: <b>“Pehle safe word batao.”</b></p>
+              <div class="scenario">
+                <span class="who">INCOMING CALL · UNKNOWN NUMBER</span><br />
+                “Maa! Main police station me hoon, accident ho gaya — abhi ₹40,000 bhejo, please!”
+              </div>
+              <label for="swCaller">The caller replies with the safe word:</label>
+              <input type="text" id="swCaller" placeholder="Type what the caller said…" autocomplete="off" />
+              <div class="try-row">
+                <button type="button" id="tryScammer">Simulate: scammer guesses</button>
+                <button type="button" id="tryFamily">Simulate: real family member</button>
+              </div>
+              <button class="btn-small alt" id="swCheck" type="button">Check the caller</button>
+              <div class="sw-result" id="swResult"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PATTERN LIBRARY ============ -->
+        <section class="card">
+          <h2>Scripts in the pattern library</h2>
+          <p class="lede">The Pattern-Match Agent checks every message against known scam scripts circulating in India right now.</p>
+          <div class="script-grid">
+            <div class="script-item"><b>Digital-Arrest Script</b><span>Fake CBI/police officer, video-call “arrest”, money to “clear your name”.</span></div>
+            <div class="script-item"><b>KYC / Account-Block Script</b><span>“Account blocked today” + a link to “update KYC” on a lookalike page.</span></div>
+            <div class="script-item"><b>OTP-Harvest Script</b><span>Anyone — bank, courier, “customer care” — asking you to share an OTP.</span></div>
+            <div class="script-item"><b>Parcel / Courier Fee Script</b><span>A small “customs” or “redelivery” fee for a parcel you never ordered.</span></div>
+            <div class="script-item"><b>Screen-Share App Script</b><span>“Install AnyDesk / TeamViewer” so the “officer” can “help” you.</span></div>
+            <div class="script-item"><b>Fake Job / Internship Fee</b><span>“Registration fee” or “security deposit” for a job that doesn’t exist.</span></div>
+            <div class="script-item"><b>Guaranteed-Returns Script</b><span>Fixed high profits, doubled money, insider trading tips on Telegram.</span></div>
+            <div class="script-item"><b>Refund / Prize Lure</b><span>Cashback, lottery or refund that needs a “processing fee” first.</span></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="help-strip">
+          <span><b>Scammed already?</b></span>
+          <span>Call the National Cyber Crime Helpline: <a href="tel:1930">1930</a></span>
+          <span>Report online: <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></span>
+          <span>Emergency: <a href="tel:112">112</a></span>
+        </div>
+        <p>Figures above: CERT-In tracked 29.44 lakh cyber incidents in India in 2025 (<a href="https://www.businessworld.in/article/india-among-worst-hit-markets-as-28-of-businesses-report-phishing-report-634540" target="_blank" rel="noopener">BusinessWorld / Kaspersky</a>); reported cyber-fraud losses of ₹22,845.73 crore in 2024 per a Home Ministry reply in the Lok Sabha (<a href="https://www.tuput.com/blog/indias-cyber-fraud-and-the-scam-compounds/" target="_blank" rel="noopener">source</a>). KavachAI is a hackathon demo by team APEX KERNEL (Martand Singh Baghel, SIRT Bhopal): instant checks are pattern-based on your device, with an optional 5-agent AI debate when AI mode is configured. When a result is low-confidence, it will always say “unsure — verify on the official number” instead of guessing.</p>
+      </footer>
+    </div>
+
+    <canvas id="shareCanvas" width="1080" height="1350" style="display:none"></canvas>
+
+    <script>
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ================= SAMPLES ================= */
+      var SAMPLES = {
+        kyc: "Dear Customer, your SBI account will be BLOCKED today! Your KYC is pending. Update immediately at http://sbi-kyc-update.xyz/verify or your account will be frozen permanently. Call 98765 43210 now for help. - Team SBI",
+        arrest: "This is CBI Officer Rajesh Kumar calling from Mumbai Cyber Cell. A parcel in your name containing illegal drugs has been seized by Customs. You are now under DIGITAL ARREST. Do not disconnect this video call and do not inform anyone. Transfer Rs 85,000 to the RBI verification account immediately to clear your name, or police will arrest you within 2 hours.",
+        parcel: "IndiaPost Alert: Your parcel could not be delivered due to incomplete address! Pay the redelivery fee of Rs 249 now via UPI: indiapost-pay@ybl or click https://bit.ly/3xParcelPay within 12 hours, otherwise your parcel will be returned to sender.",
+        genuine: "SBI: Rs. 2,500.00 debited from A/c XX4821 on 08-Dec-26 at UPI/Store. Available balance Rs. 18,240.55. If this was not you, call 1800 1234 (toll-free). Never share your OTP with anyone. More details at sbi.co.in"
+      };
+
+      /* ================= DETECTION DATA ================= */
+      var SHORTENERS = ["bit.ly","tinyurl.com","t.co","goo.gl","rb.gy","cutt.ly","is.gd","tiny.cc","ow.ly","s.id","rebrand.ly","bl.ink","v.gd","shorturl.at","short.gy","t.ly","rb.gy"];
+      var BAD_TLDS = ["xyz","top","click","live","buzz","club","icu","vip","fun","work","support","help","site","online","store","shop","sbs","cfd","quest","rest","bond","lat","uno","fans","best","monster","gq","tk","ml","cf","ga"];
+      var OFFICIAL = {
+        "sbi": "sbi.co.in", "state bank": "sbi.co.in", "hdfc": "hdfcbank.com", "icici": "icicibank.com",
+        "axis": "axisbank.com", "kotak": "kotak.com", "paytm": "paytm.com", "phonepe": "phonepe.com",
+        "amazon": "amazon.in", "flipkart": "flipkart.com", "indiapost": "indiapost.gov.in",
+        "india post": "indiapost.gov.in", "rbi": "rbi.org.in", "reserve bank": "rbi.org.in",
+        "npci": "npci.org.in", "income tax": "incometax.gov.in", "irctc": "irctc.co.in"
+      };
+      var BRAND_TOKENS = ["sbi","hdfc","icici","axis","kotak","paytm","phonepe","amazon","flipkart","indiapost","india-post","rbi","npci","irctc","kyc","bank","upi"];
+      var ORGS = ["SBI","State Bank","HDFC","ICICI","Axis Bank","Kotak","Bank of Baroda","Bank of India","Punjab National Bank","RBI","Reserve Bank","CBI","Customs","Income Tax Department","Police","Cyber Cell","TRAI","NPCI","Paytm","PhonePe","Google Pay","Amazon","Flipkart","India Post","IRCTC","Jio","Airtel","FedEx","DHL","Delhivery"];
+
+      var URGENCY_RES = [
+        { re: /\b(urgent|urgently|immediately|right now|act now|hurry|asap)\b/i, pts: 12 },
+        { re: /within\s+\d+\s*(hours?|hrs?|minutes?|mins?|days?)/i, pts: 16 },
+        { re: /\b(today itself|by today|before midnight|last chance|final (notice|warning|reminder))\b/i, pts: 14 },
+        { re: /\b(blocked|block|suspend(ed)?|freez\w+|frozen|deactivat\w+|terminat\w+|closed permanently|will be closed)\b/i, pts: 13 },
+        { re: /\b(arrest\w*|jail|warrant|fir\b|legal action|court case|police will|punish\w*|penalty|prosecut\w+)\b/i, pts: 18 },
+        { re: /\b(expir\w+|do not disconnect|do not inform anyone|keep this secret|confidential)\b/i, pts: 13 },
+        { re: /\b(turant|abhi ke abhi|jaldi karo|band ho jayega|giraftar)\b/i, pts: 12 }
+      ];
+
+      var SCRIPTS = [
+        { id: "digital-arrest", name: "Digital-Arrest Script", severity: 50,
+          test: function (t) { return /digital\s*arrest/i.test(t) || (/(cbi|customs|cyber cell|narcotics|money laundering|police)/i.test(t) && /(arrest|video call|skype|seized|illegal|case against)/i.test(t)); } },
+        { id: "otp", name: "OTP-Harvest Script", severity: 48,
+          test: function (t) { return otpDemand(t) !== null; } },
+        { id: "kyc-block", name: "KYC / Account-Block Script", severity: 46,
+          test: function (t) { return /(kyc|account|card|wallet|pan card)/i.test(t) && /(block|suspend|freez|frozen|deactivat|close|expir|pending|update)/i.test(t); } },
+        { id: "remote-app", name: "Screen-Share App Script", severity: 44,
+          test: function (t) { return /(anydesk|teamviewer|quicksupport|quick support|screen ?shar|install (the |this )?app|download (the |this )?app)/i.test(t); } },
+        { id: "parcel", name: "Parcel / Courier Fee Script", severity: 42,
+          test: function (t) { return /(parcel|courier|delivery|shipment|consignment)/i.test(t) && /(fee|charge|customs|pay|stuck|held|redeliver|return to sender|incomplete address)/i.test(t); } },
+        { id: "family-emergency", name: "Family-Emergency Script", severity: 40,
+          test: function (t) { return /(accident|hospital|police station me|in trouble|emergency hai)/i.test(t) && /(send|transfer|bhejo|money|paise|₹|rs\.?\s?\d)/i.test(t); } },
+        { id: "job-fee", name: "Fake Job / Internship Fee Script", severity: 38,
+          test: function (t) { return /(job|internship|offer letter|selected for)/i.test(t) && /(registration fee|security deposit|processing fee|pay .*fee)/i.test(t); } },
+        { id: "investment", name: "Guaranteed-Returns Script", severity: 38,
+          test: function (t) { return /(guaranteed returns?|double your money|fixed profit|daily profit|trading tips?|investment plan)/i.test(t); } },
+        { id: "refund-lure", name: "Refund / Prize Lure Script", severity: 36,
+          test: function (t) { return /(refund|cashback|lottery|prize|you (have )?won)/i.test(t) && /(claim|processing fee|click|link|pay)/i.test(t); } }
+      ];
+
+      var TRICKS = {
+        "digital-arrest": {
+          en: "The trick: a fake officer plus total isolation. There is NO such thing as \u201cdigital arrest\u201d in Indian law. Police, CBI and Customs never arrest anyone over a video call, never keep you \u201cunder watch\u201d on a call, and never ask you to transfer money to prove your innocence. The uniform, the \u201ccase number\u201d and the threats are theatre — designed to stop you from calling your family, because one call home ends the scam.",
+          hi: "\u201cDigital arrest\u201d naam ki koi cheez Indian kanoon me hai hi nahi. Police, CBI ya Customs video call par giraftari nahi karte, call par \u201cnigrani\u201d nahi rakhte, aur begunahi saabit karne ke liye paise transfer karne ko kabhi nahi kehte. Wardi, \u201ccase number\u201d aur dhamkiyan sab naatak hai — taaki aap ghar walon ko phone na kar saken, kyunki ek phone call se ye scam wahi khatm ho jata hai."
+        },
+        "kyc-block": {
+          en: "The trick: fear plus a fake link. \u201cAccount blocked today\u201d makes you tap before you think. The link opens a page dressed up as your bank and steals your login, card details or OTP. Real banks never update KYC through an SMS link — KYC happens only inside the bank's own app, its official website, or at a branch.",
+          hi: "Chaal ye hai: darr + nakli link. \u201cAccount aaj block ho jayega\u201d sunkar aap ghabrahat me link dabaa dete hain. Wo link ek nakli page kholta hai jo bank jaisa dikhta hai aur aapka login, card detail ya OTP chura leta hai. Asli bank SMS ke link se kabhi KYC update nahi karwata — KYC sirf bank ke apne app, official website ya branch me hota hai."
+        },
+        "otp": {
+          en: "The trick: an OTP is the key to your account. Whoever asks for one — a \u201cbank officer\u201d, a delivery agent, \u201ccustomer care\u201d — is trying to become you for one transaction. A genuine OTP is only ever typed by YOU, into the bank's own app or website, for a payment YOU started.",
+          hi: "Chaal: OTP aapke account ki chaabi hai. Jo bhi OTP mange — \u201cbank officer\u201d, delivery agent, \u201ccustomer care\u201d — wo ek transaction ke liye aap bankar paisa nikalna chahta hai. Asli OTP sirf AAP daalte hain, bank ke apne app ya website me, aur sirf us payment ke liye jo AAPNE shuru ki ho."
+        },
+        "parcel": {
+          en: "The trick: a small fee for a parcel you never ordered. \u20B9249 feels harmless, but the payment page or UPI collect request is built to take much more — or to slip a fake app onto your phone. India Post and courier companies never collect \u201credelivery\u201d or \u201ccustoms\u201d fees through random UPI IDs or shortened links.",
+          hi: "Chaal: ek aise parcel ki chhoti si fee jo aapne order hi nahi kiya. \u20B9249 chhota lagta hai, lekin payment page ya UPI request isiliye banaya gaya hai taaki zyada paise nikal jayein — ya phone me nakli app ghus jaye. India Post aur courier companies kabhi random UPI ID ya chhote link se \u201credelivery\u201d ya \u201ccustoms\u201d fee nahi mangti."
+        },
+        "remote-app": {
+          en: "The trick: \u201cinstall this app so I can help you\u201d means handing over your screen. AnyDesk, TeamViewer and QuickSupport let the caller watch every OTP and tap you type. No bank, police officer or official will ever ask you to install a screen-sharing app.",
+          hi: "Chaal: \u201cye app install karo, main madad karta hoon\u201d ka matlab hai apni screen saup dena. AnyDesk, TeamViewer aur QuickSupport se caller aapka har OTP aur har tap dekh sakta hai. Koi bank, police officer ya sarkari adhikari kabhi screen-sharing app install karne ko nahi kehta."
+        },
+        "job-fee": {
+          en: "The trick: pay a \u201cregistration fee\u201d for a job that does not exist. Real employers never charge candidates for offer letters, training or \u201csecurity deposits\u201d before joining. The fee demand IS the scam — the job is just bait.",
+          hi: "Chaal: ek aisi naukri ke liye \u201cregistration fee\u201d jo hai hi nahi. Asli companies joining se pehle offer letter, training ya \u201csecurity deposit\u201d ke paise kabhi nahi mangti. Fee ki maang hi scam hai — naukri sirf chaara hai."
+        },
+        "investment": {
+          en: "The trick: \u201cguaranteed returns\u201d do not exist. Messages promising fixed high profits, doubled money or insider tips pull you into a fake trading app where deposits always work and withdrawals never do. The profit graph you see is just numbers on their screen.",
+          hi: "\u201cGuaranteed return\u201d jaisi koi cheez hoti hi nahi. Pakka munafa, paisa double ya andar ki trading tip ka wada karne wala message aapko ek nakli trading app me fasata hai — wahan paisa jama hamesha hota hai, nikalta kabhi nahi. Jo profit graph dikhta hai, wo sirf unki screen par bane number hain."
+        },
+        "generic": {
+          en: "The trick: pressure plus payment. Scam messages combine a trusted name, a deadline and a link or payment — because panic stops verification. Any one of these deserves a pause; together, they are the classic script. And remember: no classic script matching is not a guarantee — new scripts appear every week, so anything asking for money, an OTP or a download still gets verified on the official number first.",
+          hi: "Chaal: dabav + payment. Scam messages me ek bharosemand naam, ek deadline aur ek link ya payment — teeno ek saath hote hain, kyunki ghabrahat me insaan jaanch nahi karta. Inme se ek bhi dikhe to rukna chahiye; teeno ek saath matlab classic scam script. Aur yaad rahe: koi script match na hona guarantee nahi hai — har hafte naye script aate hain, isiliye paisa, OTP ya download mangne wali har cheez pehle official number par verify karein."
+        }
+      };
+      TRICKS["family-emergency"] = {
+        en: "The trick: a panicked voice and no time to think. \u201cI\u2019m in trouble, send money now, don\u2019t tell anyone\u201d is scripted to block the one thing that defeats it — a calm callback. Hang up and call the person on their saved number. If it is a voice call, run the Family Safe-Word check below: a cloned voice can copy a voice, it cannot know your family\u2019s secret word.",
+        hi: "Chaal: ghabrayi hui awaaz aur sochne ka time zero. \u201cMain musibat me hoon, abhi paise bhejo, kisi ko mat batana\u201d isiliye bola jata hai taaki aap wo na kar saken jo is scam ko hara deta hai — shaanti se wapas phone karna. Phone kaato aur us insaan ko uske saved number par khud call karo. Voice call ho to neeche wala Family Safe-Word check chalao: nakli awaaz awaaz ki nakal kar sakti hai, parivar ka gupt shabd nahi jaan sakti."
+      };
+      TRICKS["refund-lure"] = TRICKS["generic"];
+
+      /* ================= HELPERS ================= */
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function extractUrls(text) {
+        var re = /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|\b[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.(?:com|in|net|org|co|io|me|ly|info|online|site|xyz|top|click|live|buzz|club|icu|vip|fun|work|support|help|store|shop|link|one|pro|cc|app|dev|gq|tk|ml|cf|ga|su|ru|sbs|cfd|quest|rest|bond|lat|uno|fans|best|monster)(?:\.[a-z]{2,3})?(?:\/[^\s<>"']*)?)/gi;
+        var out = [], m;
+        while ((m = re.exec(text)) !== null) {
+          var raw = m[0].replace(/[.,;:!?)]+$/, "");
+          if (out.indexOf(raw) === -1) out.push(raw);
+        }
+        return out;
+      }
+      function hostOf(url) {
+        var h = url.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+        return h.split("/")[0].toLowerCase();
+      }
+      function tldOf(host) {
+        var parts = host.split(".");
+        return parts[parts.length - 1];
+      }
+      function isOfficialHost(host) {
+        for (var k in OFFICIAL) {
+          var d = OFFICIAL[k];
+          if (host === d || host.slice(-(d.length + 1)) === "." + d) return k;
+        }
+        return null;
+      }
+      function clamp(n) { return Math.max(0, Math.min(98, Math.round(n))); }
+      /* An OTP *demand* — but NOT a protective warning. Genuine bank messages
+         say "Never share your OTP"; that must never be read as a demand. */
+      function otpDemand(text) {
+        var re = /(share|send|enter|tell|provide|batao|bata)\b[^.]{0,24}\botp\b|\botp\b[^.]{0,24}(share|send|enter|tell|provide)/gi;
+        var m;
+        while ((m = re.exec(text)) !== null) {
+          var before = text.slice(Math.max(0, m.index - 24), m.index);
+          if (/\b(never|do not|don't|dont|won't|wont|kabhi|mat)\b/i.test(before)) continue;
+          return m[0];
+        }
+        return null;
+      }
+
+      /* ================= AGENTS ================= */
+      function agentUrl(text, urls) {
+        var score = 4, findings = [];
+        if (!urls.length) {
+          findings.push("No link or web address in this message.");
+          if (/qr code|scan (the|this|to pay)/i.test(text)) {
+            score += 34;
+            findings.push("Asks you to scan a QR code — scanning a QR only ever SENDS money, it never receives it.");
+          }
+          if (/(install|download) (the |this )?app/i.test(text)) {
+            score += 22;
+            findings.push("Pushes an app install without any official store link.");
+          }
+        }
+        urls.forEach(function (u) {
+          var host = hostOf(u), tld = tldOf(host);
+          if (SHORTENERS.indexOf(host) !== -1) {
+            score += 38;
+            findings.push("Shortened link <q>" + esc(host) + "</q> hides where it really goes. Banks and government never hide links.");
+          } else if (BAD_TLDS.indexOf(tld) !== -1) {
+            score += 27;
+            findings.push("Link uses a throwaway <q>." + esc(tld) + "</q> domain — a favourite of scam pages.");
+          }
+          if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+            score += 30;
+            findings.push("Link is a raw IP address, not a real organisation's domain.");
+          }
+          var off = isOfficialHost(host);
+          if (off) {
+            score -= 12;
+            findings.push("Domain <q>" + esc(host) + "</q> matches the official domain for " + esc(off.toUpperCase()) + ".");
+          } else {
+            for (var i = 0; i < BRAND_TOKENS.length; i++) {
+              if (host.indexOf(BRAND_TOKENS[i]) !== -1) {
+                score += 42;
+                findings.push("Lookalike domain <q>" + esc(host) + "</q> — it borrows a trusted name but is NOT the official website.");
+                break;
+              }
+            }
+          }
+        });
+        return { score: clamp(score), findings: findings };
+      }
+
+      function agentUrgency(text) {
+        var score = 3, findings = [], seen = {};
+        URGENCY_RES.forEach(function (r) {
+          var m = text.match(r.re);
+          if (m && !seen[m[0].toLowerCase()]) {
+            seen[m[0].toLowerCase()] = true;
+            score += r.pts;
+            findings.push("Pressure phrase: <q>" + esc(m[0]) + "</q>");
+          }
+        });
+        if (!findings.length) findings.push("No threats, deadlines or pressure language found.");
+        else findings.push("Real banks and police give you time and a paper trail. Only scams need you to panic.");
+        return { score: clamp(score), findings: findings };
+      }
+
+      function agentImpersonation(text, urls) {
+        var score = 5, findings = [], found = [];
+        ORGS.forEach(function (o) {
+          if (new RegExp("\\b" + o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(text)) found.push(o);
+        });
+        if (!found.length) {
+          findings.push("No bank, government body or brand is being impersonated.");
+          return { score: score, findings: findings };
+        }
+        score += 22;
+        findings.push("Claims to speak for: <q>" + esc(found.join(", ")) + "</q>");
+        var anyOfficial = urls.some(function (u) { return isOfficialHost(hostOf(u)); });
+        var anyLink = urls.length > 0;
+        if (anyLink && !anyOfficial) {
+          score += 30;
+          findings.push("But the link provided does NOT belong to that organisation — the name is borrowed, the destination is not.");
+        }
+        if (anyOfficial) {
+          score -= 14;
+          findings.push("The link does match the organisation's real domain — a good sign.");
+        }
+        if (/(officer|inspector|commissioner|head constable)/i.test(text)) {
+          score += 24;
+          findings.push("A named \u201cofficer\u201d building authority — real officers send a written notice, they do not negotiate on chat or call.");
+        }
+        if (/dear (customer|user|beneficiary)/i.test(text)) {
+          score += 8;
+          findings.push("Generic \u201cDear Customer\u201d greeting — your real bank addresses you by name.");
+        }
+        if (/(call|contact|whatsapp)\b[^.]{0,20}\+?91?[-\s]?[6-9]\d{9}/i.test(text) || /call\s+(?:on\s+)?[6-9]\d{9}/i.test(text)) {
+          score += 16;
+          findings.push("Asks you to call a personal mobile number. Official helplines are toll-free 1800 numbers or printed on your card.");
+        }
+        return { score: clamp(score), findings: findings };
+      }
+
+      function agentPayment(text) {
+        var score = 3, findings = [];
+        var upis = text.match(/[\w.\-]{2,}@[a-zA-Z]{2,20}\b/g) || [];
+        var demandVerb = /\b(pay|transfer|send|deposit|bhejo|remit)\b/i.test(text);
+        if (upis.length) {
+          score += 24 + (demandVerb ? 18 : 0);
+          findings.push("Payment demanded to UPI ID <q>" + esc(upis[0]) + "</q> — official bodies never collect money on personal UPI IDs.");
+        }
+        var amt = text.match(/(₹|rs\.?|inr)\s?[\d,]+/i);
+        if (amt && demandVerb) {
+          score += 26;
+          findings.push("Money demand spotted: <q>" + esc(amt[0]) + "</q> with a pay/transfer instruction.");
+        }
+        var otpAsk = otpDemand(text);
+        if (otpAsk) {
+          score += 46;
+          findings.push("Asks for an OTP: <q>" + esc(otpAsk) + "</q> — an OTP request is the scam, every single time.");
+        } else if (/\bnever\b[^.]{0,20}\botp\b/i.test(text) || /\botp\b[^.]{0,30}(never|kisi ke saath|anyone)/i.test(text)) {
+          findings.push("Contains a protective \u201cnever share your OTP\u201d warning — a sign of a genuine bank message.");
+        }
+        if (/(processing fee|registration fee|security deposit|customs fee|redelivery fee|clearance fee|verification fee)/i.test(text)) {
+          score += 24;
+          var fm = text.match(/(processing fee|registration fee|security deposit|customs fee|redelivery fee|clearance fee|verification fee)/i);
+          findings.push("Invented fee: <q>" + esc(fm[0]) + "</q> — small fees are bait; the drain comes after.");
+        }
+        if (/(gift card|google play card|crypto|bitcoin|usdt)/i.test(text)) {
+          score += 28;
+          findings.push("Payment via gift cards or crypto — untraceable by design.");
+        }
+        if (!findings.length) findings.push("No payment demand, UPI ID or OTP request found.");
+        return { score: clamp(score), findings: findings };
+      }
+
+      function agentPattern(text) {
+        var score = 4, findings = [], matched = [];
+        SCRIPTS.forEach(function (s) {
+          if (s.test(text)) {
+            matched.push(s);
+            score += s.severity * 0.85;
+            findings.push("Matches known script: <q>" + esc(s.name) + "</q>");
+          }
+        });
+        if (!matched.length) findings.push("No known scam script matched — new scripts appear weekly, so this alone is not an all-clear.");
+        return { score: clamp(score), findings: findings, matched: matched };
+      }
+
+      /* ================= JUDGE ================= */
+      function judge(text, a) {
+        var risk = a.url.score * 0.24 + a.urgency.score * 0.18 + a.imp.score * 0.20 + a.pay.score * 0.20 + a.pattern.score * 0.18;
+        var topScript = null;
+        a.pattern.matched.forEach(function (s) { if (!topScript || s.severity > topScript.severity) topScript = s; });
+        if (topScript && topScript.severity >= 45) risk = Math.max(risk, 72);
+        else if (topScript && topScript.severity >= 42 && a.pay.score >= 55) risk = Math.max(risk, 68);
+        if (a.pay.findings.join(" ").indexOf("OTP request is the scam") !== -1) risk = Math.max(risk, 68);
+        risk = clamp(risk);
+
+        var totalFindings = a.url.findings.length + a.urgency.findings.length + a.imp.findings.length + a.pay.findings.length + a.pattern.matched.length;
+        var sensitive = /(bank|account|otp|payment|upi|card|kyc|loan|prize|refund|parcel|police|cbi|customs)/i.test(text) || a.urls.length > 0;
+
+        var verdict, conf, headline;
+        if (risk >= 62) {
+          verdict = "scam"; conf = Math.min(97, 58 + totalFindings * 4);
+          headline = "This is a scam. Do not pay, do not tap the link, do not reply.";
+        } else if (risk >= 32) {
+          verdict = "suspicious"; conf = Math.min(82, 48 + totalFindings * 4);
+          headline = "Too many red flags to trust. Treat it as a scam until verified on the official number.";
+        } else if (sensitive && risk >= 10) {
+          verdict = "unsure"; conf = 42;
+          headline = "We can\u2019t be sure — verify on the official number before acting.";
+        } else {
+          verdict = "safe"; conf = 74;
+          headline = "No scam signals found in this message.";
+        }
+        return { verdict: verdict, conf: conf, risk: risk, headline: headline, topScript: topScript };
+      }
+
+      function analyse(text) {
+        var urls = extractUrls(text);
+        var res = {
+          url: agentUrl(text, urls),
+          urgency: agentUrgency(text),
+          imp: agentImpersonation(text, urls),
+          pay: agentPayment(text),
+          pattern: agentPattern(text),
+          urls: urls
+        };
+        res.judgement = judge(text, res);
+        return res;
+      }
+
+      /* ================= RENDERING ================= */
+      var AGENT_META = [
+        { key: "url", name: "URL / QR Agent", ico: "⌁", role: "links, domains, QR traps" },
+        { key: "urgency", name: "Urgency-Language Agent", ico: "!", role: "threats, deadlines, pressure" },
+        { key: "imp", name: "Impersonation Agent", ico: "◉", role: "fake banks, fake officers" },
+        { key: "pay", name: "Payment-Risk Agent", ico: "₹", role: "UPI IDs, fees, OTP demands" },
+        { key: "pattern", name: "Pattern-Match Agent", ico: "▦", role: "known scam scripts" }
+      ];
+      var timers = [];
+      var lastResult = null, lastText = "";
+
+      function stanceOf(score) {
+        if (score >= 55) return { cls: "high", label: "HIGH RISK · " + score };
+        if (score >= 28) return { cls: "mid", label: "WATCH · " + score };
+        return { cls: "low", label: "CLEAR · " + score };
+      }
+      function meterColor(score) {
+        if (score >= 55) return "#ff6b5e";
+        if (score >= 28) return "#f5b93f";
+        return "#3ecf7a";
+      }
+
+      function runCheck() {
+        var text = $("msgInput").value.trim();
+        if (!text) {
+          $("formError").style.display = "block";
+          $("msgInput").focus();
+          return;
+        }
+        $("formError").style.display = "none";
+        timers.forEach(clearTimeout); timers = [];
+        var btn = $("checkBtn");
+        btn.disabled = true;
+        $("checkBtnText").textContent = "Agents are debating…";
+
+        var res = analyse(text);
+        lastResult = res; lastText = text;
+
+        var feed = $("agentFeed");
+        feed.innerHTML = "";
+        $("verdictSlot").innerHTML = "";
+        $("detailSlot").innerHTML = "";
+        $("results").classList.add("show");
+        $("liveDot").style.background = "#ff5147";
+        $("consoleSub").textContent = "5 specialists examine the message independently. The Judge rules last.";
+
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var step = reduced ? 60 : 620;
+
+        AGENT_META.forEach(function (meta, i) {
+          var a = res[meta.key];
+          var st = stanceOf(a.score);
+          var div = document.createElement("div");
+          div.className = "agent";
+          var lis = a.findings.map(function (f) { return "<li>" + f + "</li>"; }).join("");
+          div.innerHTML =
+            '<div class="agent-top"><span class="agent-ico">' + meta.ico + '</span>' +
+            '<span class="agent-name">' + meta.name + '</span>' +
+            '<span class="stance ' + st.cls + '">' + st.label + '</span></div>' +
+            '<ul>' + lis + '</ul>' +
+            '<div class="meter"><i style="width:' + a.score + '%;background:' + meterColor(a.score) + '"></i></div>';
+          feed.appendChild(div);
+          timers.push(setTimeout(function () {
+            div.classList.add("in");
+            if (i === 0) $("results").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          }, 250 + i * step));
+        });
+
+        $("thinking").classList.add("show");
+        $("thinking").textContent = "▸ Judge is weighing the evidence…";
+        timers.push(setTimeout(function () {
+          $("thinking").classList.remove("show");
+          $("liveDot").style.background = "#3ecf7a";
+          $("consoleSub").textContent = "Debate complete. The Judge has ruled — see the verdict below.";
+          renderVerdict(res);
+          btn.disabled = false;
+          $("checkBtnText").textContent = "Run the 5-agent check";
+        }, 250 + AGENT_META.length * step + 350));
+      }
+
+      function topFlags(res) {
+        var flags = [];
+        var push = function (arr) { arr.forEach(function (f) { if (flags.length < 4 && f.indexOf("No ") !== 0 && f.indexOf("matches the official") === -1 && f.indexOf("good sign") === -1) flags.push(f.replace(/<[^>]+>/g, "")); }); };
+        push(res.pattern.matched.map(function (s) { return "Matches the known " + s.name + "."; }));
+        push(res.pay.findings); push(res.url.findings); push(res.imp.findings); push(res.urgency.findings);
+        return flags.slice(0, 4);
+      }
+
+      function renderVerdict(res) {
+        var j = res.judgement;
+        var icons = {
+          scam: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" fill="#fff"/><path d="M12 10v4.4" stroke="#c22418" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.4" fill="#c22418"/></svg>',
+          suspicious: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" fill="#fff"/><path d="M12 10v4.4" stroke="#9a5b00" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.4" fill="#9a5b00"/></svg>',
+          unsure: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" fill="#fff"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.4v1" stroke="#9a5b00" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="#9a5b00"/></svg>',
+          safe: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" fill="#fff"/><path d="m8.4 12.4 2.5 2.5 4.7-5" stroke="#0b6b43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        };
+        var words = { scam: "SCAM", suspicious: "SUSPICIOUS", unsure: "CAN’T BE SURE", safe: "LOOKS SAFE" };
+        var flags = topFlags(res);
+        var flagHtml = flags.length ? '<ul class="v-flags">' + flags.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "";
+        var confNote = j.verdict === "unsure"
+          ? "Low confidence is the honest answer here — a wrong \u201csafe\u201d is worse than an honest \u201cunsure\u201d."
+          : (j.verdict === "safe"
+            ? "No red flags matched. Still: never act on a message\u2019s own link or number — open the official app yourself."
+            : "Based on " + flags.length + "+ independent red flags across the five agents.");
+
+        $("verdictSlot").innerHTML =
+          '<div class="verdict ' + j.verdict + '">' +
+            '<div class="verdict-top"><div class="v-icon">' + icons[j.verdict] + '</div>' +
+            '<div><div class="v-word">' + words[j.verdict] + '</div><div class="v-sub">' + esc(j.headline) + '</div></div></div>' +
+            '<div class="conf"><div class="conf-row"><span>Judge\u2019s confidence</span><span>' + j.conf + '%</span></div>' +
+            '<div class="conf-bar"><i style="width:' + j.conf + '%"></i></div>' +
+            '<div style="font-size:0.82rem;margin-top:7px;">' + esc(confNote) + '</div></div>' +
+            flagHtml +
+          '</div>';
+
+        var trick = TRICKS[j.topScript ? j.topScript.id : "generic"] || TRICKS["generic"];
+        var firstStep = j.topScript && j.topScript.id === "digital-arrest"
+          ? "<b>Cut the call / close the chat.</b> There is no \u201cdigital arrest\u201d — a real officer will never keep you on a video call."
+          : "<b>Don\u2019t pay, don\u2019t tap, don\u2019t share an OTP.</b> Every scam needs your hurry more than your money. Pause.";
+        $("detailSlot").innerHTML =
+          '<div class="subcard">' +
+            '<div class="trick-head"><h3 style="margin:0;">The trick, explained</h3>' +
+            '<span class="lang-toggle" role="group" aria-label="Explanation language">' +
+            '<button type="button" id="langEn" class="on">English</button><button type="button" id="langHi">हिंदी</button></span></div>' +
+            '<p id="trickText" style="margin-top:10px;">' + esc(trick.en) + '</p>' +
+          '</div>' +
+          '<div class="subcard"><h3>Do this now</h3>' +
+            '<ol class="steps">' +
+              '<li>' + firstStep + '</li>' +
+              '<li><b>Verify on the official number</b> — the one printed on your bank card or typed by you into the official website. Never the number or link inside the message.</li>' +
+              '<li><b>Already paid or shared details?</b> Call <b>1930</b> immediately and file a report at <b>cybercrime.gov.in</b> — fast reporting can freeze the money before it moves.</li>' +
+            '</ol>' +
+            '<div class="helpline-row">' +
+              '<a class="helpline" href="tel:1930">Call 1930 — Cyber Crime Helpline</a>' +
+              '<a class="helpline" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="share-row">' +
+            '<button class="btn-secondary" type="button" id="sharePng">Download verdict card (PNG)</button>' +
+            '<button class="btn-secondary" type="button" id="copySummary">Copy verdict for WhatsApp</button>' +
+          '</div>' +
+          '<div class="toast" id="shareToast"></div>' +
+          '<button class="btn-ghost" type="button" id="resetBtn">Check another message</button>';
+
+        $("langEn").addEventListener("click", function () {
+          $("trickText").textContent = trick.en;
+          $("langEn").classList.add("on"); $("langHi").classList.remove("on");
+        });
+        $("langHi").addEventListener("click", function () {
+          $("trickText").textContent = trick.hi;
+          $("langHi").classList.add("on"); $("langEn").classList.remove("on");
+        });
+        $("sharePng").addEventListener("click", downloadCard);
+        $("copySummary").addEventListener("click", copySummary);
+        $("resetBtn").addEventListener("click", function () {
+          $("results").classList.remove("show");
+          $("msgInput").value = "";
+          $("checker").scrollIntoView({ behavior: "smooth" });
+          $("msgInput").focus();
+        });
+        $("verdictSlot").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+        aiDebate(lastText);
+      }
+
+
+      function aiDebate(text) {
+        var slot = document.createElement("div");
+        slot.className = "subcard"; slot.id = "aiSlot";
+        slot.innerHTML = "<h3>AI council debate</h3><p>Asking the 5 AI agents…</p>";
+        $("detailSlot").appendChild(slot);
+        fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text }) })
+          .then(function (r) { if (!r.ok) throw new Error("offline"); return r.json(); })
+          .then(function (d) {
+            var rows = d.agents.map(function (a) { return "<li><b>" + esc(a.name) + "</b> · risk " + a.score + "/100 — " + esc(a.finding) + "</li>"; }).join("");
+            slot.innerHTML = "<h3>AI council debate · " + esc(d.provider) + "</h3>" +
+              "<p><b>Judge: " + esc(d.judge.verdict.replace(/_/g, " ")) + "</b> (" + d.judge.confidence + "% confidence) — " + esc(d.judge.headline) + "</p>" +
+              "<ul class='steps'>" + rows + "</ul>" +
+              "<p>" + esc(d.judge.trickEn) + "</p><p><i>" + esc(d.judge.trickHi) + "</i></p>" +
+              "<p><b>Do this now:</b> " + esc(d.judge.action) + "</p>";
+          })
+          .catch(function () {
+            slot.innerHTML = "<h3>AI council debate</h3><p>AI mode is off on this deployment — the verdict above comes from the on-device pattern engine, which always works, even offline.</p>";
+          });
+      }
+
+      function toast(msg) {
+        var t = $("shareToast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(function () { t.classList.remove("show"); }, 3200);
+      }
+
+      function summaryText() {
+        var j = lastResult.judgement;
+        var words = { scam: "🔴 SCAM", suspicious: "🟠 SUSPICIOUS", unsure: "🟡 CAN’T BE SURE", safe: "🟢 LOOKS SAFE" };
+        var flags = topFlags(lastResult);
+        var lines = ["KavachAI — Family Scam Shield", "Verdict: " + words[j.verdict] + " (" + j.conf + "% confidence)"];
+        if (flags.length) { lines.push("Red flags:"); flags.forEach(function (f) { lines.push("• " + f); }); }
+        lines.push("Do this now: Don’t pay. Verify on the official number on your bank card. Scammed? Call 1930 / cybercrime.gov.in");
+        return lines.join("\n");
+      }
+
+      function copySummary() {
+        var txt = summaryText();
+        function done() { toast("Verdict copied — paste it into your family WhatsApp group."); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
+        } else { fallbackCopy(txt); done(); }
+      }
+      function fallbackCopy(txt) {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        var words = text.split(" "), line = "", lines = 0;
+        for (var n = 0; n < words.length; n++) {
+          var test = line ? line + " " + words[n] : words[n];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, y); y += lineHeight; lines++;
+            if (lines >= maxLines) return y;
+            line = words[n];
+          } else line = test;
+        }
+        if (line && lines < maxLines) { ctx.fillText(line, x, y); y += lineHeight; }
+        return y;
+      }
+
+      function downloadCard() {
+        var j = lastResult.judgement;
+        var cv = $("shareCanvas"), ctx = cv.getContext("2d");
+        var W = 1080, H = 1350;
+        var colors = { scam: "#e5484d", suspicious: "#f5a623", unsure: "#f5a623", safe: "#3ecf7a" };
+        var words = { scam: "SCAM", suspicious: "SUSPICIOUS", unsure: "CAN’T BE SURE", safe: "LOOKS SAFE" };
+        ctx.fillStyle = "#0c1d15"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = colors[j.verdict]; ctx.fillRect(0, 0, W, 18);
+        // shield
+        ctx.fillStyle = "#35c37d";
+        ctx.beginPath();
+        ctx.moveTo(110, 92); ctx.lineTo(66, 100); ctx.lineTo(66, 138);
+        ctx.bezierCurveTo(66, 168, 84, 190, 110, 200);
+        ctx.bezierCurveTo(136, 190, 154, 168, 154, 138);
+        ctx.lineTo(154, 100); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#0c1d15"; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(92, 138); ctx.lineTo(104, 150); ctx.lineTo(130, 122); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.font = "800 54px Manrope, sans-serif";
+        ctx.fillText("KavachAI", 186, 138);
+        ctx.fillStyle = "#8fb59c"; ctx.font = "600 27px Manrope, sans-serif";
+        ctx.fillText("FAMILY SCAM SHIELD · VERDICT CARD", 188, 182);
+
+        ctx.fillStyle = colors[j.verdict]; ctx.font = "800 118px Manrope, sans-serif";
+        ctx.fillText(words[j.verdict], 70, 360);
+        ctx.fillStyle = "#d9ecdf"; ctx.font = "600 36px Manrope, sans-serif";
+        var y = wrapText(ctx, j.headline, 70, 425, W - 140, 48, 3);
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 34px Manrope, sans-serif";
+        ctx.fillText("Judge’s confidence: " + j.conf + "%", 70, y + 26);
+        // confidence bar
+        ctx.fillStyle = "rgba(255,255,255,0.15)"; ctx.fillRect(70, y + 52, W - 140, 16);
+        ctx.fillStyle = colors[j.verdict]; ctx.fillRect(70, y + 52, (W - 140) * j.conf / 100, 16);
+        y += 130;
+
+        var flags = topFlags(lastResult);
+        if (flags.length) {
+          ctx.fillStyle = "#8fb59c"; ctx.font = "700 28px Manrope, sans-serif";
+          ctx.fillText("TOP RED FLAGS", 70, y); y += 52;
+          ctx.font = "500 33px Manrope, sans-serif"; ctx.fillStyle = "#e7f2ea";
+          flags.forEach(function (f) {
+            y = wrapText(ctx, "•  " + f, 70, y, W - 140, 44, 3) + 14;
+          });
+        }
+        // do-this strip
+        var stripY = H - 330;
+        ctx.fillStyle = "#122619"; ctx.fillRect(70, stripY, W - 140, 190);
+        ctx.fillStyle = "#ffffff"; ctx.font = "800 34px Manrope, sans-serif";
+        ctx.fillText("DO THIS NOW", 100, stripY + 58);
+        ctx.font = "500 31px Manrope, sans-serif"; ctx.fillStyle = "#d9ecdf";
+        ctx.fillText("1. Don’t pay. Don’t tap the link. Don’t share an OTP.", 100, stripY + 108);
+        ctx.fillText("2. Verify on the official number on your bank card.", 100, stripY + 152);
+        ctx.fillStyle = "#ffd479"; ctx.font = "700 36px Manrope, sans-serif";
+        ctx.fillText("Scammed? Call 1930 · cybercrime.gov.in", 70, H - 78);
+        ctx.fillStyle = "#8fb59c"; ctx.font = "500 25px Manrope, sans-serif";
+        ctx.fillText("Check before you pay — KavachAI", 70, H - 36);
+
+        var a = document.createElement("a");
+        a.download = "kavachai-verdict.png";
+        a.href = cv.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        toast("Verdict card downloaded — share it with your family group.");
+      }
+
+      /* ================= SAMPLES & EVENTS ================= */
+      document.querySelectorAll("[data-sample]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          $("msgInput").value = SAMPLES[b.getAttribute("data-sample")];
+          runCheck();
+        });
+      });
+      $("checkBtn").addEventListener("click", runCheck);
+
+      /* ================= SAFE WORD ================= */
+      var familySafeWord = "";
+      $("swSave").addEventListener("click", function () {
+        var w = $("swWord").value.trim();
+        if (!w) { $("swWord").focus(); return; }
+        familySafeWord = w.toLowerCase();
+        $("swStatus").textContent = "Safe word set" + ($("swQuestion").value.trim() ? " (backup question saved too)" : "") + ". Now test a caller →";
+        $("swStatus").classList.add("show");
+        $("swCaller").focus();
+      });
+      $("tryScammer").addEventListener("click", function () {
+        var guesses = ["password", "papa", "jai shree ram", "mera naam", "open sesame", "1234"];
+        $("swCaller").value = guesses[Math.floor(Math.random() * guesses.length)];
+      });
+      $("tryFamily").addEventListener("click", function () {
+        if (!familySafeWord) { $("swWord").focus(); return; }
+        $("swCaller").value = $("swWord").value.trim();
+      });
+      $("swCheck").addEventListener("click", function () {
+        var box = $("swResult");
+        box.className = "sw-result show";
+        if (!familySafeWord) {
+          box.classList.add("fail");
+          box.innerHTML = "<b class='t'>No safe word set yet</b>Set your family safe word in step 1 first — without one, every emergency call is a coin toss.";
+          return;
+        }
+        var said = $("swCaller").value.trim().toLowerCase();
+        if (!said) {
+          box.classList.add("fail");
+          box.innerHTML = "<b class='t'>The caller gave no safe word</b>That silence IS the answer. Hang up, and call your family member yourself on their saved number.";
+          return;
+        }
+        if (said === familySafeWord) {
+          box.classList.add("pass");
+          box.innerHTML = "<b class='t'>Safe word matched ✓</b>This sounds like real family — a voice clone cannot know this word. Still, before sending any money, call back on the saved number. Two checks beat one.";
+        } else {
+          box.classList.add("fail");
+          box.innerHTML = "<b class='t'>Safe word did NOT match ✗</b>Treat this call as a scam, however real the voice sounds. Hang up now. Call your family member yourself on their saved number, and if money was demanded, call <b>1930</b>.";
+        }
+      });
+    </script>
+  </body>
+</html>

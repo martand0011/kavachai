@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: kavachai
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false

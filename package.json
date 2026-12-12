@@ -1,0 +1,1 @@
+{"name":"kavachai","version":"1.0.0","description":"KavachAI — Family Scam Shield. Paste a suspicious message, 5 AI agents debate, a Judge gives the verdict in English and Hindi.","main":"server.js","license":"MIT","engines":{"node":">=18"},"scripts":{"start":"node server.js"}}
