@@ -1,0 +1,4 @@
+node_modules/
+.env
+demo/vo_lines/
+demo/scenes/
