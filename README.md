@@ -1,3 +1,7 @@
+# 🛡️ KavachAI — Family Scam Shield
+## 🌐 Live Website: https://martand0011.github.io/kavachai/
+## 🤖 Telegram Bot: https://t.me/kavachai_shield_bot
+
 # KavachAI — Family Scam Shield 🛡️
 
 **Ask before you pay.** Paste any suspicious SMS, WhatsApp forward or payment request — five specialist agents tear it apart, a Judge delivers the verdict, and the trick is explained in plain English **and Hindi**.
